@@ -1,0 +1,22 @@
+
+# Ambiente virtual Python
+.venv/
+venv/
+
+# Cache do Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Artefatos do modelo
+modelo.pt
+modelo.pt.json
+
+# Arquivos do macOS
+.DS_Store
+
+# Configuracoes locais do editor
+.vscode/
+
+# Checkpoints do Jupyter
+.ipynb_checkpoints/

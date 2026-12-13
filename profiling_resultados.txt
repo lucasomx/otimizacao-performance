@@ -1,0 +1,38 @@
+         1857797 function calls (1853597 primitive calls) in 0.781 seconds
+
+   Ordered by: cumulative time
+   List reduced from 45 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      100    0.001    0.000    0.781    0.008 tartaruga.py:812(responder_baseline)
+      100    0.286    0.003    0.569    0.006 tartaruga.py:173(preprocess_lento)
+  900/100    0.001    0.000    0.190    0.002 module.py:1783(_wrapped_call_impl)
+  900/100    0.001    0.000    0.190    0.002 module.py:1791(_call_impl)
+      100    0.000    0.000    0.190    0.002 tartaruga.py:417(forward)
+      100    0.000    0.000    0.190    0.002 container.py:254(forward)
+      400    0.000    0.000    0.186    0.000 linear.py:130(forward)
+      400    0.186    0.000    0.186    0.000 {built-in method torch._C._nn.linear}
+   465510    0.126    0.000    0.126    0.000 {method 'hexdigest' of '_hashlib.HASH' objects}
+   465510    0.063    0.000    0.063    0.000 {built-in method _hashlib.openssl_md5}
+      100    0.028    0.000    0.045    0.000 {built-in method builtins.sum}
+   465510    0.039    0.000    0.039    0.000 {method 'encode' of 'str' objects}
+   409700    0.017    0.000    0.017    0.000 tartaruga.py:193(<genexpr>)
+      100    0.015    0.000    0.015    0.000 {built-in method torch.tensor}
+      200    0.006    0.000    0.006    0.000 {method 'sub' of 're.Pattern' objects}
+  900/100    0.001    0.000    0.005    0.000 module.py:2898(train)
+      900    0.001    0.000    0.003    0.000 module.py:1980(__setattr__)
+    24766    0.002    0.000    0.002    0.000 {method 'append' of 'list' objects}
+5600/3800    0.001    0.000    0.002    0.000 {built-in method builtins.isinstance}
+      300    0.000    0.000    0.002    0.000 activation.py:139(forward)
+      300    0.000    0.000    0.001    0.000 functional.py:1766(relu)
+     1700    0.000    0.000    0.001    0.000 module.py:2789(children)
+      300    0.001    0.000    0.001    0.000 {built-in method torch.relu}
+     1700    0.001    0.000    0.001    0.000 module.py:2798(named_children)
+      100    0.001    0.000    0.001    0.000 {method 'split' of 'str' objects}
+      900    0.000    0.000    0.001    0.000 parameter.py:21(__instancecheck__)
+      100    0.001    0.000    0.001    0.000 {method 'argmax' of 'torch._C.TensorBase' objects}
+      900    0.000    0.000    0.001    0.000 parameter.py:240(__instancecheck__)
+      200    0.000    0.000    0.000    0.000 __init__.py:287(compile)
+     2700    0.000    0.000    0.000    0.000 {method 'get' of 'dict' objects}
+
+
