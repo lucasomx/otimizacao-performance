@@ -1,0 +1,4 @@
+variante,atol,rtol,allclose,erro_absoluto_maximo,predicoes_alteradas,predicoes_alteradas_pct
+torch_int8,1e-05,1e-05,False,0.17498755,5,0.125
+onnx_fp32,1e-05,1e-05,True,2.861023e-06,0,0.0
+onnx_int8,1e-05,1e-05,False,0.16742468,5,0.125

@@ -165,3 +165,126 @@ Especialização em Engenharia de Inteligência Artificial e MLOps
 
 Os arquivos tartaruga.py e coleta.py foram fornecidos
 pelo professor da disciplina.
+
+
+---
+
+# Trabalho 02 — Intervenções no modelo
+
+## Objetivo
+
+Avaliar os efeitos da quantização dinâmica INT8 e da conversão
+para ONNX Runtime no sistema Tartaruga, considerando desempenho,
+tamanho dos artefatos, consumo de memória e não-regressão
+de qualidade.
+
+## Ambiente experimental
+
+- Máquina própria: Mac Mini Apple M2 (ARM64)
+- CPU: 8 núcleos
+- RAM: 16 GB
+- Sistema operacional: macOS 27.3
+- Python: 3.13.18
+- PyTorch: 2.15.0
+- ONNX: 1.23.2
+- ONNX Runtime: 1.29.0
+- Threads: 2 intra-op e 1 inter-op
+- Engine de quantização PyTorch: QNNPACK
+- ONNX Runtime: CPUExecutionProvider
+- ONNX opset: 17
+
+## Variantes avaliadas
+
+- PyTorch FP32
+- PyTorch INT8 — quantização dinâmica
+- ONNX FP32
+- ONNX INT8 — quantização dinâmica
+
+## Estrutura da T2
+
+| Script | Finalidade |
+|---|---|
+| baseline_t2.py | Medição do baseline com duas threads |
+| preparar_variantes.py | Quantização e exportação dos modelos |
+| benchmark_t2.py | Benchmark de inferência isolada e fim a fim |
+| memoria_t2.py | Medição do consumo de memória |
+| qualidade_t2.py | Equivalência numérica e não-regressão de qualidade |
+
+Os resultados experimentais estão registrados nos arquivos CSV
+da pasta T2. Os logits da avaliação de qualidade estão
+armazenados em logits_verificacao.npz.
+
+## Principais resultados
+
+| Variante | Disco (MB) | RSS (MB) | p95 fim a fim (ms) | req/s | Macro-F1 |
+|---|---:|---:|---:|---:|---:|
+| PyTorch FP32 | 94,4467 | 399,62 | 6,15 | 185,07 | 0,913835 |
+| PyTorch INT8 | 23,6403 | 365,90 | 6,11 | 191,28 | 0,913824 |
+| ONNX FP32 | 94,4447 | 414,70 | 5,87 | 197,03 | 0,913835 |
+| ONNX INT8 | 23,6394 | 281,10 | 4,58 | 262,11 | 0,913824 |
+
+Os valores de desempenho utilizam o baseline original
+medido durante o benchmark intercalado como referência.
+Os valores de req/s são estimados a partir da latência mediana.
+
+## Não-regressão de qualidade
+
+A avaliação foi realizada sobre 4.000 chamados independentes,
+com bootstrap pareado de 2.000 reamostragens, intervalo
+de confiança de 95% e teste exato de McNemar.
+
+Todas as variantes permaneceram dentro do orçamento máximo
+de queda de 1 ponto percentual de macro-F1.
+
+## Reprodução dos experimentos
+
+A partir da raiz do repositório, com o ambiente virtual
+ativado e as dependências instaladas, gere o modelo
+original da T1, caso ainda não exista:
+
+```bash
+python baseline.py
+```
+
+Execute os experimentos da T2 na seguinte ordem:
+
+```bash
+python T2/baseline_t2.py
+python T2/preparar_variantes.py
+python T2/benchmark_t2.py
+
+python T2/memoria_t2.py torch_fp32
+python T2/memoria_t2.py torch_int8
+python T2/memoria_t2.py onnx_fp32
+python T2/memoria_t2.py onnx_int8
+
+python T2/qualidade_t2.py
+```
+
+Os artefatos dos modelos não são versionados e são gerados
+localmente pelos scripts. A reprodução depende do ambiente,
+das bibliotecas instaladas e da geração do modelo original.
+
+## Conclusão
+
+A variante ONNX INT8 apresentou a melhor combinação
+de desempenho, compressão e preservação da qualidade:
+
+- Redução de 74,97% no tamanho do artefato.
+- Redução de 29,66% na memória residente do processo.
+- Aceleração de 4,098x na inferência isolada.
+- Redução de 25,44% na latência p95 fim a fim.
+- Queda de macro-F1 de apenas 0,0012 p.p.
+- IC 95% da queda de macro-F1: [-0,1001; 0,1023] p.p.
+
+A variante ONNX INT8 foi selecionada para o Trabalho 03.
+Os requisitos de tamanho e qualidade foram atendidos,
+mas ainda são necessárias intervenções para alcançar
+as metas de latência e throughput.
+
+## Limitações
+
+Os experimentos foram realizados em hardware Apple M2,
+com dados sintéticos e sem concorrência de requisições.
+Os resultados não garantem o mesmo desempenho no ambiente
+on-premise especificado pelo cliente.

@@ -20,3 +20,6 @@ modelo.pt.json
 
 # Checkpoints do Jupyter
 .ipynb_checkpoints/
+
+# T2 - Artefatos gerados
+T2/artefatos/
