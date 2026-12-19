@@ -1,0 +1,41 @@
+{
+  "etapas": [
+    {
+      "script": "baseline.py",
+      "retorno": 0,
+      "alerta_nativo": false
+    },
+    {
+      "script": "T2/preparar_variantes.py",
+      "retorno": 0,
+      "alerta_nativo": false
+    },
+    {
+      "script": "FINAL/experimento_final.py",
+      "retorno": 0,
+      "alerta_nativo": false
+    },
+    {
+      "script": "FINAL/consolidar_final.py",
+      "retorno": 0,
+      "alerta_nativo": false
+    },
+    {
+      "script": "FINAL/carga_final.py",
+      "retorno": 0,
+      "alerta_nativo": true
+    },
+    {
+      "script": "FINAL/qualidade_final.py",
+      "retorno": 0,
+      "alerta_nativo": false
+    },
+    {
+      "script": "FINAL/portao_final.py",
+      "retorno": 1,
+      "alerta_nativo": false
+    }
+  ],
+  "codigo": 2,
+  "duracao_s": 261.8
+}

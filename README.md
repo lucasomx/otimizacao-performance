@@ -351,3 +351,72 @@ Em 4.000 chamados de verificação (semente 43), o macro-F1 foi 0,913835 em FP32
 A configuração D atendeu à vazão e ao p95 no ensaio local de pico. Para a infraestrutura de referência, propõe-se testar duas réplicas da configuração E, cada uma com 2 vCPU e 4 GB. Com 800 req/s por réplica e capacidade de referência assumida de 1.000 req/s, a utilização alvo é 80%. O custo projetado é 2 × 730 h × US$ 0,096/h = US$ 140,16 mensais, sem custos adicionais de rede, balanceamento e observabilidade.
 
 A 800 req/s, a mediana dos p95 de E foi 3,8795 ms e apenas 2 de 4 execuções atenderam ao limite. A 1.000 req/s, a mediana foi 3,8910 ms e as 4 execuções atenderam. A implantação depende de validação com duas instâncias simultâneas no hardware de destino. Os ensaios no M2 não demonstram atendimento integral ao contrato.
+
+---
+
+## Relatório Final — Otimização de ponta a ponta
+
+**Decisão: manter a implantação em produção bloqueada.** Sob oferta de 1.600 req/s, duas réplicas simuladas no mesmo Apple M2 alcançaram vazão mediana de 1.604,38 req/s. A mediana dos p95 foi 4,065 ms, acima do limite de 4 ms. Apenas 1 de 5 rodadas atendeu à latência. A configuração usa ONNX INT8, pré-processamento rápido, dois processos por réplica, uma thread intra-op por processo e lotes de até dois itens com espera máxima de 0,5 ms.
+
+### Reprodução do protocolo principal
+
+Na raiz de uma cópia da versão FINAL, use Python 3.13 em ambiente virtual limpo. O ambiente alternativo abaixo concluiu a sequência no Mac mini M2 com macOS 27.3 ARM64, 16 GB e Python 3.13.18 em 263,1 s, sem contar a instalação.
+
+```bash
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r FINAL/requirements-final.txt
+python -m pip check
+```
+
+Comando único após a instalação:
+
+```bash
+python FINAL/executar_final.py
+```
+
+O script usa uma cópia temporária do código para gerar os modelos, executar a comparação, calcular custos, criar o gráfico SVG, medir a carga aberta, verificar a qualidade e executar o portão. Os resultados e logs ficam em uma nova pasta `FINAL/resultados/reproducao_*`. Consulte `execucao.json` e o arquivo `portao.json` da subpasta de carga.
+
+| Saída | Interpretação |
+|---|---|
+| 0 | Sequência concluída e portão aprovado |
+| 1 | Sequência concluída e portão reprovado. Verificar os critérios violados |
+| 2 | Falha técnica detectada. Consultar os logs antes de aceitar a execução |
+
+As medições principais do relatório usaram ONNX Runtime 1.29.0. Para reproduzir esse ambiente, instale `requirements-lock.txt` da raiz em outro ambiente virtual limpo e execute o mesmo comando. A única diferença registrada entre as listas de dependências é o ONNX Runtime, atualizado para 1.32.0 em `FINAL/requirements-final.txt`. Na reprodução com 1.29.0, o portão reprovou e o executor detectou erros nativos no teste de carga (saída 2). Com 1.32.0, o portão também reprovou, sem erros técnicos detectados (saída 1). Os tempos e vereditos podem variar com o ambiente.
+
+### Como interpretar as medições
+
+- Carga fechada: dois clientes, oito rodadas balanceadas, 40 requisições de aquecimento e 400 medidas por configuração e rodada. Entre M1 e Final, o p95 caiu 78,468% e a vazão aumentou por um fator de 4,736. Os intervalos aproximados de 95% foram obtidos com 10.000 reamostragens de rodadas pareadas.
+- Carga aberta: chegadas de Poisson, sementes de 42 a 46, 16 trabalhadores, 1 s de aquecimento e 10 s de medição por rodada. Os 812,32 req/s correspondem ao teste isolado de uma réplica a 800 req/s. O gerador emitiu alertas de atraso nas cinco rodadas desse cenário e em nenhuma das cinco no pico agregado. O gerador e os servidores compartilharam o M2.
+- Qualidade: 4.000 chamados sintéticos de verificação (semente 43), bootstrap pareado com 2.000 reamostragens (semente 42). Macro-F1 de 0,913835 em FP32 e 0,914840 no lote dinâmico, que formou 2.000 pares. IC de 95% da queda de −0,2079 a −0,0243 p.p. O artefato ocupa 23,6394 MB.
+- Custo projetado: duas instâncias de 2 vCPU e 4 GB a US$ 0,096/h por 730 h custam US$ 140,16/mês. A projeção exclui serviços adicionais. A validação na infraestrutura de destino continua pendente.
+- O portão aplica os limites contratuais e exige, como critério interno, p95 de até 4 ms em pelo menos 4 de 5 rodadas no pico. A comparação relativa de 10% exige um JSON aprovado anterior, fornecido a `portao_final.py` com `--referencia`. Essa comparação não foi aplicada à execução inicial.
+
+### Evidências em FINAL/resultados/
+
+| Pasta | Conteúdo |
+|---|---|
+| `comparacao_20261219_153949` | Comparação oficial M1–Final, amostras, medianas, ganhos, custos e gráfico |
+| `comparacao_20261219_152037` | Primeira tentativa, com falha nativa após a impressão dos resultados |
+| `carga_20261219_160729` | Carga aberta, ambiente, resultados por rodada e portão. Houve erros nativos em processos filhos |
+| `qualidade_away_6by` | Predições, intervalos e comparação entre versões |
+| `timeout_20261219_162156` | Teste complementar com 1.29.0, 5 de 40 processos com encerramento anormal |
+| `timeout_20261219_163640` | Teste complementar com 1.32.0, 0 de 40 processos com encerramento anormal |
+| `reproducao_ilqulb15` | Reprodução com 1.29.0 em 261,8 s |
+| `reproducao_i1_bk642` | Reprodução com 1.32.0 em 263,1 s |
+
+### Experimentos complementares
+
+Os ensaios de timeout e a comparação direta de versões são separados do comando principal. Em uma cópia de teste, com o ambiente original ativado e um segundo ambiente com 1.32.0, indique o caminho absoluto do segundo interpretador. A preparação abaixo grava arquivos também na raiz e em T2.
+
+```bash
+PY_ALT="/caminho/do/ambiente-alternativo/bin/python"
+python baseline.py
+python T2/preparar_variantes.py
+python FINAL/comparar_timeout.py
+"$PY_ALT" FINAL/comparar_timeout.py
+python FINAL/qualidade_final.py "$PY_ALT"
+```
+
+O teste de timeout compara 0,50 e 0,25 ms no pico e sinaliza falhas dos processos filhos. O teste de qualidade compara as classes previstas pelo mesmo artefato, chamado a chamado. As versões coincidiram nas 4.000 predições em cada regime de lote avaliado.

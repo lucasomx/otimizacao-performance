@@ -1,0 +1,33 @@
+{
+  "data": "2026-12-19T18:06:09-0300",
+  "so": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "arquitetura": "arm64",
+  "python": "3.13.18",
+  "nucleos": 8,
+  "ram_GiB": 16.0,
+  "cpu_inicial_pct": 9.3,
+  "versoes": {
+    "torch": "2.15.0",
+    "numpy": "2.5.5",
+    "numba": "0.68.1",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.29.0",
+    "psutil": "7.2.2"
+  },
+  "duracao_s": 10,
+  "aquecimento_s": 1,
+  "clientes": 16,
+  "processos_por_replica": 2,
+  "intra_op": 1,
+  "lote_max": 2,
+  "timeout_ms": 0.5,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "seed_textos": 42,
+  "telemetria_solicitada": false
+}

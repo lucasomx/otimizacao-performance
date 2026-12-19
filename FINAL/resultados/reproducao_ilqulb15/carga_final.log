@@ -1,0 +1,23 @@
+Destino: /private<teste>/FINAL/resultados/carga_20261219_180609
+seed 42 | 1 rép. | 800 req/s | p95 3.706 ms
+seed 42 | 1 rép. | 1000 req/s | p95 3.926 ms
+seed 42 | 2 rép. | 1600 req/s | p95 4.060 ms
+seed 43 | 2 rép. | 1600 req/s | p95 4.056 ms
+seed 43 | 1 rép. | 1000 req/s | p95 3.757 ms
+seed 43 | 1 rép. | 800 req/s | p95 3.619 ms
+seed 44 | 1 rép. | 800 req/s | p95 3.688 ms
+seed 44 | 1 rép. | 1000 req/s | p95 3.863 ms
+seed 44 | 2 rép. | 1600 req/s | p95 4.118 ms
+seed 45 | 2 rép. | 1600 req/s | p95 3.966 ms
+libc++abi: terminating due to uncaught exception of type std::__1::system_error: recursive_mutex lock failed: Invalid argument
+libc++abi: terminating due to uncaught exception of type std::__1::system_error: recursive_mutex lock failed: Invalid argument
+seed 45 | 1 rép. | 1000 req/s | p95 3.861 ms
+seed 45 | 1 rép. | 800 req/s | p95 3.638 ms
+seed 46 | 1 rép. | 800 req/s | p95 3.659 ms
+seed 46 | 1 rép. | 1000 req/s | p95 3.936 ms
+seed 46 | 2 rép. | 1600 req/s | p95 4.195 ms
+
+RESUMO — medianas entre rodadas, n somado
+1 rép. | 800 req/s | n=40424 | p50=2.619 p95=3.659 p99=4.230 cv=18.442 req_s=812.317 atraso_p99=1.374 | p95<=4: 5/5 | alertas: 5/5
+1 rép. | 1000 req/s | n=50371 | p50=2.662 p95=3.863 p99=4.949 cv=39.718 req_s=1009.958 atraso_p99=1.183 | p95<=4: 5/5 | alertas: 0/5
+2 rép. | 1600 req/s | n=80119 | p50=2.820 p95=4.060 p99=5.384 cv=57.507 req_s=1604.322 atraso_p99=0.783 | p95<=4: 1/5 | alertas: 0/5

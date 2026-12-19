@@ -1,0 +1,23 @@
+{
+  "aprovado": false,
+  "medido": {
+    "p95_ms": 4.046293153805889,
+    "throughput_req_s": 812.3134488048154,
+    "artefato_mb": 23.639671,
+    "queda_f1_pp": -0.024288750866814927
+  },
+  "vazao_pico": 1604.3398953718925,
+  "custo_usd": 140.16,
+  "rodadas_p95_ok": 1,
+  "alertas_gerador": {
+    "uma_replica": 5,
+    "pico": 0
+  },
+  "falhas": [
+    "p95_ms=4.05 viola o contrato (4.00)",
+    "Estabilidade insuficiente pelo critério interno de 4/5 no pico"
+  ],
+  "referencia": null,
+  "carga": "carga_20261219_181841",
+  "qualidade": "qualidade_xj2kjj98"
+}

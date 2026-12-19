@@ -1,0 +1,21 @@
+Destino: /private<teste>/FINAL/resultados/carga_20261219_181841
+seed 42 | 1 rép. | 800 req/s | p95 3.701 ms
+seed 42 | 1 rép. | 1000 req/s | p95 3.948 ms
+seed 42 | 2 rép. | 1600 req/s | p95 4.046 ms
+seed 43 | 2 rép. | 1600 req/s | p95 4.036 ms
+seed 43 | 1 rép. | 1000 req/s | p95 3.796 ms
+seed 43 | 1 rép. | 800 req/s | p95 3.641 ms
+seed 44 | 1 rép. | 800 req/s | p95 3.691 ms
+seed 44 | 1 rép. | 1000 req/s | p95 3.840 ms
+seed 44 | 2 rép. | 1600 req/s | p95 4.112 ms
+seed 45 | 2 rép. | 1600 req/s | p95 3.986 ms
+seed 45 | 1 rép. | 1000 req/s | p95 3.879 ms
+seed 45 | 1 rép. | 800 req/s | p95 3.672 ms
+seed 46 | 1 rép. | 800 req/s | p95 3.697 ms
+seed 46 | 1 rép. | 1000 req/s | p95 3.961 ms
+seed 46 | 2 rép. | 1600 req/s | p95 4.330 ms
+
+RESUMO — medianas entre rodadas, n somado
+1 rép. | 800 req/s | n=40424 | p50=2.631 p95=3.691 p99=4.289 cv=18.303 req_s=812.313 atraso_p99=1.383 | p95<=4: 5/5 | alertas: 5/5
+1 rép. | 1000 req/s | n=50371 | p50=2.673 p95=3.879 p99=4.922 cv=41.813 req_s=1009.955 atraso_p99=1.172 | p95<=4: 5/5 | alertas: 0/5
+2 rép. | 1600 req/s | n=80119 | p50=2.828 p95=4.046 p99=5.442 cv=52.626 req_s=1604.340 atraso_p99=0.787 | p95<=4: 1/5 | alertas: 0/5

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1100" viewBox="0 0 1100 550"><rect width="1100" height="550" fill="white"/>
+<text x="32" y="45" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="31" fill="#153757">Latência p95 por intervenção (ms)</text>
+<text x="32" y="80" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="21" fill="#496377">Carga fechada com dois clientes  •  Mediana de oito rodadas por configuração</text>
+<line x1="75" y1="423.0" x2="1060" y2="423.0" stroke="#DAE3EA" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="61" y="429.0" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#496377">0</text>
+<line x1="75" y1="376.137135318539" x2="1060" y2="376.137135318539" stroke="#DAE3EA" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="61" y="382.137135318539" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#496377">2</text>
+<line x1="75" y1="329.274270637078" x2="1060" y2="329.274270637078" stroke="#DAE3EA" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="61" y="335.274270637078" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#496377">4</text>
+<line x1="75" y1="282.411405955617" x2="1060" y2="282.411405955617" stroke="#DAE3EA" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="61" y="288.411405955617" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#496377">6</text>
+<line x1="75" y1="235.548541274156" x2="1060" y2="235.548541274156" stroke="#DAE3EA" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="61" y="241.548541274156" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#496377">8</text>
+<line x1="75" y1="188.685676592695" x2="1060" y2="188.685676592695" stroke="#DAE3EA" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="61" y="194.685676592695" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#496377">10</text>
+<line x1="75" y1="141.822811911234" x2="1060" y2="141.822811911234" stroke="#DAE3EA" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="61" y="147.822811911234" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#496377">12</text>
+<rect x="103" y="148.0" width="130" height="275.0" fill="#153757"/>
+<line x1="233" y1="148.0" x2="299" y2="148.0" stroke="#7892A5" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="168" y="136.0" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="23" fill="#153757">11,736</text>
+<text x="168" y="456" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="22" fill="#153757">M1</text>
+<text x="168" y="482" text-anchor="middle" font-family="Arial, sans-serif" font-weight="400" font-size="19" fill="#153757">FP32 original</text>
+<rect x="299" y="148.0" width="130" height="75.25175018474462" fill="#087C71"/>
+<line x1="429" y1="223.25175018474462" x2="495" y2="223.25175018474462" stroke="#7892A5" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="364" y="136.0" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="23" fill="#087C71">−3,212</text>
+<text x="364" y="456" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="22" fill="#153757">M2</text>
+<text x="364" y="482" text-anchor="middle" font-family="Arial, sans-serif" font-weight="400" font-size="19" fill="#153757">ONNX INT8</text>
+<rect x="495" y="223.25175018474462" width="130" height="143.16502999141326" fill="#087C71"/>
+<line x1="625" y1="366.4167801761579" x2="691" y2="366.4167801761579" stroke="#7892A5" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="560" y="211.25175018474462" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="23" fill="#087C71">−6,110</text>
+<text x="560" y="456" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="22" fill="#153757">M3</text>
+<text x="560" y="482" text-anchor="middle" font-family="Arial, sans-serif" font-weight="400" font-size="19" fill="#153757">Pré-proc. rápido</text>
+<rect x="691" y="363.7859264848737" width="130" height="2.6308536912841873" fill="#BD5222"/>
+<line x1="821" y1="363.7859264848737" x2="887" y2="363.7859264848737" stroke="#7892A5" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="756" y="351.7859264848737" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="23" fill="#BD5222">+0,112</text>
+<text x="756" y="456" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="22" fill="#153757">Final</text>
+<text x="756" y="482" text-anchor="middle" font-family="Arial, sans-serif" font-weight="400" font-size="19" fill="#153757">Lote e processos</text>
+<rect x="887" y="363.7859264848737" width="130" height="59.2140735151263" fill="#153757"/>
+<text x="952" y="351.7859264848737" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="23" fill="#153757">2,527</text>
+<text x="952" y="456" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="22" fill="#153757">Resultado</text>
+<text x="952" y="482" text-anchor="middle" font-family="Arial, sans-serif" font-weight="400" font-size="19" fill="#153757">p95 final</text>
+<text x="32" y="532" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="19" fill="#496377">Barras intermediárias indicam a variação do p95 em relação à etapa anterior.</text>
+</svg>

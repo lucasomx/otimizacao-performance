@@ -1,0 +1,16 @@
+Destino: /private<teste>/FINAL/resultados/comparacao_20261219_181756
+Rodada 1/8 concluída
+Rodada 2/8 concluída
+Rodada 3/8 concluída
+Rodada 4/8 concluída
+Rodada 5/8 concluída
+Rodada 6/8 concluída
+Rodada 7/8 concluída
+Rodada 8/8 concluída
+Etapa    p50_ms   p95_ms   p99_ms   CV_pct    req/s      MB
+M1       10.166   11.719   12.179   10.154  196.954   94.447
+M2        6.966    8.519    8.846   14.776  288.044   23.640
+M3        2.072    2.389    2.482   10.521  968.037   23.640
+FINAL     2.136    2.460    2.551   10.288  937.489   23.640
+reducao_p95_pct: 79.010 | IC95% aproximado [78.708, 79.297]
+ganho_vazao_x: 4.760 | IC95% aproximado [4.718, 4.802]

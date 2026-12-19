@@ -1,0 +1,13 @@
+{
+  "ort": "1.32.0",
+  "sha256": "71cbdc1dad2efc1f0b7f1f4ad4fa2989f3c53950c160f5719a2b1604ea26dd2f",
+  "seed": 43,
+  "seed_bootstrap": 42,
+  "lotes": {
+    "2": 2000
+  },
+  "filhos": {
+    "20529": 0,
+    "20530": 0
+  }
+}

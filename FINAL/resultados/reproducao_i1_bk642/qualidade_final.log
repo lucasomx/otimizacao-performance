@@ -1,0 +1,14 @@
+Destino: /private<teste>/FINAL/resultados/qualidade_xj2kjj98
+ONNX Runtime 1.32.0
+chamados gerados: 3200 (média de 1752 caracteres)
+featurização do conjunto: 2.1 s
+modelo: 23.61 M parâmetros (94 MB em fp32)
+pesos carregados de /private<teste>/modelo.pt (sem treino)
+FP32 de referência: 0.913835
+Lotes: {2: 2000} | filhos: {22522: 0, 22523: 0}
+lote1 -> lote2: 3/4000 alteradas | F1=0.914840 | queda=-0.0750 p.p. | IC95% [-0.1752, 0.0000] | DENTRO
+lote1 -> dinamico: 3/4000 alteradas | F1=0.914840 | queda=-0.0750 p.p. | IC95% [-0.1752, 0.0000] | DENTRO
+fp32 -> lote1: 1/4000 alteradas | F1=0.914090 | queda=-0.0254 p.p. | IC95% [-0.0784, 0.0000] | DENTRO
+fp32 -> lote2: 4/4000 alteradas | F1=0.914840 | queda=-0.1005 p.p. | IC95% [-0.2079, -0.0243] | DENTRO
+fp32 -> dinamico: 4/4000 alteradas | F1=0.914840 | queda=-0.1005 p.p. | IC95% [-0.2079, -0.0243] | DENTRO
+Saídas: {'original': 0}

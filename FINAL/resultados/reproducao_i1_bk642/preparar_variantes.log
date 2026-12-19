@@ -1,0 +1,71 @@
+/private<teste>/T2/preparar_variantes.py:61: DeprecationWarning: torch.ao.quantization is deprecated and will be removed in 2.10. 
+For migrations of users: 
+1. Eager mode quantization (torch.ao.quantization.quantize, torch.ao.quantization.quantize_dynamic), please migrate to use torchao eager mode quantize_ API instead 
+2. FX graph mode quantization (torch.ao.quantization.quantize_fx.prepare_fx,torch.ao.quantization.quantize_fx.convert_fx, please migrate to use torchao pt2e quantization API instead (prepare_pt2e, convert_pt2e) 
+3. pt2e quantization has been migrated to torchao (https://github.com/pytorch/ao/tree/main/torchao/quantization/pt2e) 
+see https://github.com/pytorch/ao/issues/2259 for more details
+  modelo_int8 = quantizar_torch(
+/private/var/folders/6x/57hc19yd5rx1vkqgnd1bhkpw0000gn/T/tmp.KoSwexhkxx/.venv/lib/python3.13/site-packages/torch/ao/nn/quantized/modules/utils.py:72: UserWarning: torch.quantize_per_tensor, torch.quantize_per_channel and other quantized tensor creation functions that produce tensors with dtype torch.quint8, torch.qint8, and torch.qint32 are deprecated and will be removed in a future PyTorch release. Please see https://github.com/pytorch/pytorch/issues/184982 for more information. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/quantized/Quantizer.cpp:116.)
+  qweight = torch.quantize_per_tensor(
+/private/var/folders/6x/57hc19yd5rx1vkqgnd1bhkpw0000gn/T/tmp.KoSwexhkxx/.venv/lib/python3.13/site-packages/torch/_ops.py:1350: UserWarning: Currently, qnnpack incorrectly ignores reduce_range when it is set to true; this may change in a future release. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/native/quantized/cpu/qlinear_dynamic.cpp:251.)
+  return self._op(*args, **kwargs)
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+chamados gerados: 3200 (média de 1752 caracteres)
+featurização do conjunto: 2.1 s
+modelo: 23.61 M parâmetros (94 MB em fp32)
+pesos carregados de /private<teste>/modelo.pt (sem treino)
+
+=== PYTORCH INT8 ===
+Engine: qnnpack
+Modelo quantizado:
+TartarugaNet(
+  (rede): Sequential(
+    (0): DynamicQuantizedLinear(in_features=4096, out_features=2560, dtype=torch.qint8, qscheme=torch.per_tensor_affine)
+    (1): ReLU()
+    (2): DynamicQuantizedLinear(in_features=2560, out_features=2560, dtype=torch.qint8, qscheme=torch.per_tensor_affine)
+    (3): ReLU()
+    (4): DynamicQuantizedLinear(in_features=2560, out_features=2560, dtype=torch.qint8, qscheme=torch.per_tensor_affine)
+    (5): ReLU()
+    (6): DynamicQuantizedLinear(in_features=2560, out_features=4, dtype=torch.qint8, qscheme=torch.per_tensor_affine)
+  )
+)
+Saída: [[-2.4968855   2.54581     0.17098403 -1.0071039 ]]
+Arquivo: /private<teste>/T2/artefatos/tartaruga_int8.pt
+Tamanho: 23.6403 MB
+
+=== ONNX FP32 ===
+Providers: ['CPUExecutionProvider']
+Opset: 17
+Saída: [[-2.507765    2.559518    0.17157996 -1.0118624 ]]
+Tamanho: 94.4447 MB
+
+=== ONNX INT8 ===
+Providers: ['CPUExecutionProvider']
+Saída: [[-2.4950466   2.542078    0.17496015 -1.0070534 ]]
+Tamanho: 23.6397 MB
+
+=== TESTE PRELIMINAR DE EQUIVALÊNCIA ===
+Saída original: [[-2.5077653   2.5595183   0.17157999 -1.0118625 ]]
+
+PyTorch INT8
+allclose: False
+Diferença máxima: 0.01370835
+Predição alterada: False
+
+ONNX FP32
+allclose: True
+Diferença máxima: 0.00000024
+Predição alterada: False
+
+ONNX INT8
+allclose: False
+Diferença máxima: 0.01744032
+Predição alterada: False
+
+=== TAMANHO DOS ARTEFATOS ===
+PyTorch FP32        94.4467 MB | Redução: 0.00%
+PyTorch INT8        23.6403 MB | Redução: 74.97%
+ONNX FP32           94.4447 MB | Redução: 0.00%
+ONNX INT8           23.6397 MB | Redução: 74.97%
+
+Artefatos gerados com sucesso.

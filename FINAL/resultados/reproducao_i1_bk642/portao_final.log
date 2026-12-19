@@ -1,0 +1,11 @@
+PORTÃO: REPROVADO
+p95_ms: 4.04629
+throughput_req_s: 812.31345
+artefato_mb: 23.63967
+queda_f1_pp: -0.02429
+Vazão no pico: 1604.34 req/s | Custo: US$ 140.16
+p95 no pico: 1 / 5 | Alertas do gerador: {'uma_replica': 5, 'pico': 0}
+Sem referência aprovada. Regressão relativa não avaliada.
+- p95_ms=4.05 viola o contrato (4.00)
+- Estabilidade insuficiente pelo critério interno de 4/5 no pico
+Resultado: <teste>/FINAL/resultados/carga_20261219_181841/portao.json
