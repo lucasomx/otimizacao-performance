@@ -288,3 +288,66 @@ Os experimentos foram realizados em hardware Apple M2,
 com dados sintéticos e sem concorrência de requisições.
 Os resultados não garantem o mesmo desempenho no ambiente
 on-premise especificado pelo cliente.
+
+---
+
+## Trabalho 03 — Intervenções de sistema
+
+O objetivo é atender a 1.600 chamados/s com p95 fim a fim de até 4 ms, pelo menos 400 req/s por réplica e custo mensal de até US$ 150. O artefato deve ocupar até 30 MB e o limite superior do IC de 95% da queda de macro-F1 deve ser de até 1 ponto percentual.
+
+### Como reproduzir
+
+Execute os comandos na raiz de uma cópia de teste do repositório. Os scripts gravam novos resultados nos mesmos caminhos dos CSVs e JSONs originais. Para preservar as medições entregues, mantenha a cópia original intacta.
+
+Ambiente utilizado: Mac mini Apple M2, 16 GB, macOS 27.3 ARM64, Python 3.13.18, ONNX Runtime 1.29.0 e CPUExecutionProvider. Para uma instalação limpa no Mac:
+
+```bash
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-lock.txt
+python -m pip check
+python baseline.py
+python T2/preparar_variantes.py
+```
+
+Os dois últimos comandos geram o modelo de referência e as variantes da T2. Com modelo.pt e T2/artefatos/tartaruga_int8.onnx disponíveis, execute:
+
+```bash
+python T3/baseline_t3.py
+python T3/preprocessamento_t3.py
+python T3/curva_lote_t3.py
+python T3/ponto_operacao_t3.py
+python T3/carga_t3.py --piloto
+python T3/carga_t3.py
+python T3/carga_t3.py --complementar
+python T3/estabilidade_t3.py
+python T3/qualidade_t3.py
+```
+
+Para reproduzir as três repetições do baseline, execute o primeiro comando da T3 três vezes e guarde separadamente, após cada execução, ambiente.json, baseline_t3_resultados.json e baseline_t3_amostras.csv. As medições originais estão em T3/repeticoes_baseline/.
+
+### Experimentos e evidências
+
+- Pré-processamento: a substituição de preprocess_lento por preprocess_rapido reduziu o p95 sequencial de 4,7469 para 1,3529 ms. Em 800 chamados, os vetores FP32 e as classes coincidiram.
+- Inferência isolada: curva de lotes de 1 a 256 com duas threads intra-op. O primeiro ganho inferior a 25% ao dobrar o lote ocorreu em 16. A estimativa preliminar de formação de lotes fixos em ponto_operacao_resultados.csv inclui um custo de pré-processamento. Para dois itens processados sequencialmente após o fechamento, a aproximação passa de 2,5554 para 3,3992 ms. O p95 sob carga é medido separadamente.
+- Servidor local: servidor_t3.py usa uma sessão ONNX por processo com uma thread intra-op. Nos lotes dinâmicos, o servidor reúne até dois itens com espera de formação de até 0,5 ms.
+- Carga aberta: chegadas de Poisson, 16 trabalhadores, 800 textos reutilizados, 1 s de aquecimento e 10 s de medição por cenário (3 s no piloto). A latência inclui a espera desde a chegada prevista. O gerador compartilha a máquina com o serviço. Seus atrasos podem afetar os percentis.
+- Os pares de arquivos com sufixos _amostras.csv e _resultados.csv registram amostras e resumos. Os prefixos carga e complementar correspondem às configurações A–D e E. O prefixo estabilidade identifica as sementes 43 a 45, complementando a execução com semente 42.
+
+### Resultados locais sob oferta de 1.600 req/s
+
+| Configuração | Processos | Lote máximo | p95 (ms) | Vazão (req/s) |
+|---|---:|---:|---:|---:|
+| A | 1 | 1 | 9.622,997 | 838,16 |
+| B | 2 | 1 | 1.482,715 | 1.407,58 |
+| C | 4 | 1 | 12,146 | 1.604,26 |
+| D | 4 | 2 | 3,611 | 1.604,43 |
+| E | 2 | 2 | 12,192 | 1.604,84 |
+
+### Qualidade e recomendação
+
+Em 4.000 chamados de verificação (semente 43), o macro-F1 foi 0,913835 em FP32 e 0,914840 no teste dinâmico da configuração E, com quatro predições alteradas. O bootstrap pareado de 2.000 reamostragens produziu IC de 95% da queda de −0,2079 a −0,0243 p.p. O teste dinâmico formou 2.000 pares. O lote unitário também foi avaliado separadamente. Consulte qualidade_predicoes.csv e qualidade_resultados.csv em T3/. O artefato ONNX INT8 ocupa 23,6394 MB.
+
+A configuração D atendeu à vazão e ao p95 no ensaio local de pico. Para a infraestrutura de referência, propõe-se testar duas réplicas da configuração E, cada uma com 2 vCPU e 4 GB. Com 800 req/s por réplica e capacidade de referência assumida de 1.000 req/s, a utilização alvo é 80%. O custo projetado é 2 × 730 h × US$ 0,096/h = US$ 140,16 mensais, sem custos adicionais de rede, balanceamento e observabilidade.
+
+A 800 req/s, a mediana dos p95 de E foi 3,8795 ms e apenas 2 de 4 execuções atenderam ao limite. A 1.000 req/s, a mediana foi 3,8910 ms e as 4 execuções atenderam. A implantação depende de validação com duas instâncias simultâneas no hardware de destino. Os ensaios no M2 não demonstram atendimento integral ao contrato.

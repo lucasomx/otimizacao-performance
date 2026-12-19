@@ -1,0 +1,13 @@
+{
+    "variante": "ONNX INT8 + preprocess_lento",
+    "lote": 1,
+    "n": 100,
+    "aquecimento": 5,
+    "p50_ms": 3.6875210000000003,
+    "p95_ms": 4.4996577,
+    "p99_ms": 4.828144590000001,
+    "media_ms": 3.5068242,
+    "cv_pct": 20.286985563678446,
+    "throughput_estimado_req_s": 271.1848963029634,
+    "artefato_mb": 23.639407
+}

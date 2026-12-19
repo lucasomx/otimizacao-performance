@@ -1,0 +1,23 @@
+{
+    "data": "2026-12-18T18:45:44",
+    "onde": "Máquina própria - Mac Mini",
+    "cpu": "Apple M2",
+    "arquitetura": "arm64",
+    "nucleos_logicos": 8,
+    "nucleos_fisicos": 8,
+    "memoria_gb": 16.0,
+    "so": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "python": "3.13.18",
+    "torch": "2.15.0",
+    "numpy": "2.5.5",
+    "numba": "0.68.1",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.29.0",
+    "psutil": "7.2.2",
+    "threads_intra_op": 2,
+    "threads_inter_op": 1,
+    "cpu_ocupada_pct": 12.1,
+    "providers": [
+        "CPUExecutionProvider"
+    ]
+}
